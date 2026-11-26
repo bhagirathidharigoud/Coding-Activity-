@@ -94,3 +94,45 @@ These first five topics form the foundation of how APIs work in real-world appli
 
 Together, these ten topics cover the essential API concepts every beginner should
 know before attending an interview or building API-based applications.
+
+11. What is API versioning?
+   API versioning allows an API to introduce changes without breaking existing
+   clients. A stable version can continue to use the old behavior while applications
+   move to the newer version at their own pace.
+
+   Common approaches include URL path versioning (/v1/users), query parameter
+   versioning (?version=1), or custom HTTP headers.
+
+12. What is idempotency in APIs?
+   An operation is idempotent when making the same request multiple times produces
+   the same result and has the same overall effect as making it once. GET, PUT, and
+   DELETE are typically designed to be idempotent.
+
+   For example, repeating DELETE /users/12 should leave the user deleted rather than
+   create or change another resource.
+
+13. What is pagination and why is it used?
+   Pagination divides a large API response into smaller pages. It reduces response
+   size, improves performance, and makes data easier for clients to process.
+
+   APIs may use page and limit parameters, offset and limit parameters, or cursor
+   values. A response can include next-page information and the total number of
+   available records.
+
+14. What is an API timeout and why is it important?
+   An API timeout is the maximum time a client or server allows an operation to wait
+   for a response. Timeouts prevent slow requests from blocking application resources
+   indefinitely.
+
+   Clients should handle timeout errors, log relevant details, and use retry strategies
+   only when the operation is safe to repeat. Retries for idempotent requests should
+   also use limits and backoff to avoid overwhelming the service.
+
+15. What is CORS and how does it affect APIs?
+   CORS (Cross-Origin Resource Sharing) is a browser security mechanism that controls
+   which frontend origins may access a server's resources. The server enables CORS
+   by returning the appropriate Access-Control-Allow-* HTTP headers.
+
+   For example, a frontend hosted at https://app.example.com may need permission to
+   call https://api.example.com. CORS is enforced by browsers, so non-browser API
+   clients do not have the same origin restriction.
