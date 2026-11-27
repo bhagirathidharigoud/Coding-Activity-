@@ -136,3 +136,58 @@ know before attending an interview or building API-based applications.
    For example, a frontend hosted at https://app.example.com may need permission to
    call https://api.example.com. CORS is enforced by browsers, so non-browser API
    clients do not have the same origin restriction.
+
+16. What is the difference between PUT and PATCH?
+    PUT replaces or updates the entire representation of a resource. The client
+    generally sends a complete resource body, and PUT is designed to be idempotent.
+
+    PATCH partially updates a resource by changing only the fields supplied in the
+    request. It is useful when updating a small piece of a large resource.
+
+    Example:
+    - PUT /users/12 with a complete user object
+    - PATCH /users/12 with { "name": "Alex" }
+
+17. What is a request header and a response header?
+    A request header contains metadata sent by the client to the server, such as
+    authorization credentials, content type, and accepted response formats.
+
+    A response header contains metadata sent by the server to the client, such as
+    cache settings, rate-limit information, content type, and cookie details.
+
+    Example:
+    - Authorization: Bearer <token>
+    - Content-Type: application/json
+    - Cache-Control: no-store
+
+18. What is API caching and why is it useful?
+    API caching stores copies of responses so repeated requests can be served quickly
+    without contacting the origin service every time. It reduces latency, network
+    usage, and server load.
+
+    Common cache locations include the browser, CDN, reverse proxy, or application
+    cache. Response headers such as Cache-Control and ETag help define cache behavior
+    and validate whether cached data is still valid.
+
+19. What is a webhook?
+    A webhook is an HTTP callback that allows one system to notify another system
+    automatically when an event occurs. Instead of repeatedly polling an API, the
+    receiving system provides an endpoint and the sender makes a POST request to it
+    when the event happens.
+
+    Example: a payment provider can send an event to /payment-events after a payment
+    is successfully completed.
+
+20. What is API error handling best practice?
+    A good API error response should use an appropriate HTTP status code and provide
+    clear, consistent, and safe details. It should help the client understand whether
+    the problem belongs to the request, authentication, authorization, server, or
+    unavailable dependency.
+
+    A useful response may include an error code, readable message, and request or
+    correlation ID, for example:
+    {
+      "error": "invalid_request",
+      "message": "The email field is required.",
+      "requestId": "req-12345"
+    }
