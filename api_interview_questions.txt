@@ -191,3 +191,50 @@ know before attending an interview or building API-based applications.
       "message": "The email field is required.",
       "requestId": "req-12345"
     }
+
+21. What is HATEOAS in REST APIs?
+    HATEOAS (Hypermedia as the Engine of Application State) means that an API response
+    can include links describing which actions a client may perform next. This lets
+    clients navigate related resources without having every URL hard-coded.
+
+    Example:
+    {
+      "id": 12,
+      "status": "pending",
+      "links": [
+        { "rel": "cancel", "method": "POST", "href": "/orders/12/cancel" }
+      ]
+    }
+
+22. What is an API gateway?
+    An API gateway is a central entry point that receives client requests and routes
+    them to the appropriate backend services. It can also provide authentication,
+    authorization, rate limiting, caching, monitoring, and TLS termination.
+
+    It is especially useful in microservice architectures because clients do not need
+    to know the details of every internal service.
+
+23. What are idempotency keys and how are they used?
+    An idempotency key is a unique value supplied by a client to prevent the same
+    operation from being performed more than once. It is useful for retrying requests
+    after network failures or uncertain responses.
+
+    For example, a payment client may send Idempotency-Key: pay-12345 with a payment
+    request. If the request is retried with the same key, the server should return the
+    original result instead of creating a duplicate payment.
+
+24. What is API observability?
+    API observability is the ability to understand an API's behavior by examining
+    metrics, logs, and traces. It helps teams detect failures, diagnose performance
+    issues, and follow a request across distributed services.
+
+    Common telemetry includes request latency, error rates, throughput, status code
+    distributions, correlation IDs, and distributed traces.
+
+25. What is API backward compatibility?
+    Backward compatibility means existing clients continue to work after an API is
+    changed or extended. It is usually preserved by avoiding removal or renaming of
+    fields, using additive changes, and deprecating old behavior gradually.
+
+    Breaking changes generally require a new API version and a clear migration and
+    deprecation plan.
