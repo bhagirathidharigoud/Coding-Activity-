@@ -238,3 +238,49 @@ know before attending an interview or building API-based applications.
 
     Breaking changes generally require a new API version and a clear migration and
     deprecation plan.
+
+26. What is an API contract?
+    An API contract defines the expected format and behavior of requests and responses,
+    including endpoints, HTTP methods, parameters, status codes, headers, and data
+    schemas. It gives client and server teams a shared specification to implement
+    and test against.
+
+    Tools such as OpenAPI can document REST API contracts and support validation,
+    mock servers, and client or documentation generation.
+
+27. What is GraphQL and how does it differ from REST?
+    GraphQL is an API query language that allows clients to request exactly the fields
+    they need through a single endpoint. A GraphQL server validates the request against
+    a schema and resolves fields using resolver functions.
+
+    REST commonly exposes fixed resource endpoints, while GraphQL exposes a typed
+    schema and a flexible query syntax. GraphQL can reduce over-fetching and
+    under-fetching, but it introduces additional complexity around caching, security,
+    and query performance.
+
+28. What is OAuth 2.0?
+    OAuth 2.0 is an authorization framework that lets applications obtain limited
+    access to protected resources without handling the user's password. It is based
+    on roles such as resource owner, client, authorization server, and resource server.
+
+    Common grant types include authorization code, client credentials, and refresh
+    token. OAuth access tokens are normally short-lived and scoped to specific
+    permissions, while OpenID Connect adds an authentication identity layer.
+
+29. What is API documentation and why is it important?
+    API documentation explains how to authenticate, which endpoints are available,
+    what parameters and response formats are expected, and how to handle errors. Good
+    documentation helps developers integrate an API quickly and with fewer mistakes.
+
+    Documentation should include working examples, sample requests and responses,
+    authentication instructions, rate limits, pagination behavior, and version or
+    deprecation information.
+
+30. What is an SDK and how does it relate to an API?
+    An SDK (Software Development Kit) is a collection of tools, libraries, and examples
+    that help developers use an API in a specific language or platform. An SDK wraps
+    API requests into language-specific functions and often handles authentication,
+    serialization, retries, and pagination.
+
+    An SDK is a convenience for API consumers; the API itself remains the service
+    contract and protocol that the SDK communicates with.
