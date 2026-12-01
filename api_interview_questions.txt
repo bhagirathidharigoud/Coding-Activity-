@@ -284,3 +284,50 @@ know before attending an interview or building API-based applications.
 
     An SDK is a convenience for API consumers; the API itself remains the service
     contract and protocol that the SDK communicates with.
+
+31. What is API idempotency?
+    An API operation is idempotent if repeating the same request produces the same
+    result and does not apply additional side effects after the first successful
+    execution. GET, PUT, and DELETE are generally designed to be idempotent.
+
+    For operations that require a unique result, such as POST order creation, an
+    idempotency key can let the server recognize retries and return the original
+    result instead of creating duplicate records.
+
+32. What is pagination and when is it needed?
+    Pagination divides a large collection of API results into smaller pages instead
+    of returning every record in one response. It improves response size, latency,
+    memory usage, and database load.
+
+    Common approaches include offset/limit, page numbers, cursor-based pagination,
+    and keyset pagination. Cursor-based approaches are generally preferred for large
+    or frequently changing datasets because they avoid unstable offsets.
+
+33. How do you maintain backward compatibility when evolving an API?
+    Additive changes should be preferred whenever possible: introduce new endpoints,
+    fields, optional parameters, and new response data without changing existing
+    behavior. Existing clients should not be forced to send or understand new required
+    fields.
+
+    Breaking changes should be handled through API versioning, migration guidance,
+    and deprecation periods. A clear release and sunset policy gives consumers time
+    to update before old versions are removed.
+
+34. What is a circuit breaker in API and microservices architecture?
+    A circuit breaker prevents an application from repeatedly calling a downstream
+    service that is failing or unavailable. It temporarily stops requests after a
+    failure threshold is reached, giving the failing dependency time to recover.
+
+    A circuit breaker usually has closed, open, and half-open states. The half-open
+    state allows a limited number of test requests through before deciding whether
+    normal traffic can resume.
+
+35. What is CORS and why is it important?
+    Cross-Origin Resource Sharing (CORS) is a browser security mechanism that controls
+    whether a web page from one origin may access an API hosted on another origin.
+    An origin consists of the scheme, host, and port.
+
+    The API advertises permitted origins, methods, headers, and credential usage
+    with HTTP response headers. CORS should be configured narrowly; allowing every
+    origin and every credential combination can expose applications to unintended
+    cross-site access.
