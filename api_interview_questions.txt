@@ -331,3 +331,49 @@ know before attending an interview or building API-based applications.
     with HTTP response headers. CORS should be configured narrowly; allowing every
     origin and every credential combination can expose applications to unintended
     cross-site access.
+
+36. What is HTTP request tracing and correlation?
+    HTTP request tracing uses trace IDs and spans to follow a request across multiple
+    services and dependencies. Correlation IDs connect related logs, metrics, and
+    traces so that developers can diagnose failures across distributed systems.
+
+    An API gateway or first service can generate a unique request ID and propagate it
+    through HTTP headers such as traceparent or X-Correlation-ID. Applications should
+    include the ID in logs and response headers when appropriate.
+
+37. What is input validation in APIs?
+    Input validation checks that request data is present, correctly formatted, within
+    allowed ranges, and consistent with the API contract. It prevents invalid data,
+    application errors, and security risks such as injection attacks.
+
+    Validation should occur on the server even if the client also validates input.
+    Invalid requests should return a 400 Bad Request or 422 Unprocessable Entity
+    response with clear field-level error details.
+
+38. What is API throttling?
+    API throttling slows or temporarily rejects requests when traffic exceeds a
+    configured limit. It protects backend services from overload while allowing a
+    fair amount of capacity to remain available for each consumer.
+
+    Throttling may be based on API keys, user accounts, IP addresses, or endpoint
+    usage. APIs should return 429 Too Many Requests and indicate retry information
+    through headers or structured response fields.
+
+39. What is bulkhead isolation in API systems?
+    Bulkhead isolation separates resources or workloads so that failure in one area
+    does not consume all capacity and affect unrelated areas. The pattern takes its
+    name from compartments in a ship that limit the spread of flooding.
+
+    Examples include separate thread pools, connection pools, queues, and limits for
+    each downstream dependency or tenant. Bulkheads help contain failures and preserve
+    availability for critical API operations.
+
+40. What is API contract testing?
+    API contract testing verifies that a consumer and provider agree on the request
+    and response format, data types, required fields, and status codes. It detects
+    incompatible changes before deployments.
+
+    Consumer-driven contract tests run from the consumer's expectations, while
+    OpenAPI or schema-based tests validate provider behavior against the documented
+    contract. Contract tests complement end-to-end tests and are especially useful
+    for independently deployed services.
