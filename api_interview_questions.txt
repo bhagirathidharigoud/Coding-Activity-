@@ -377,3 +377,52 @@ know before attending an interview or building API-based applications.
     OpenAPI or schema-based tests validate provider behavior against the documented
     contract. Contract tests complement end-to-end tests and are especially useful
     for independently deployed services.
+
+41. What is API mocking and when is it useful?
+    API mocking provides a simulated implementation of an API that returns predefined
+    responses. It allows frontend, mobile, or independent service teams to develop
+    and test code before the real provider is available or stable.
+
+    Mocks can validate request construction and UI behavior, but they should be based
+    on an agreed schema and not replace integration testing against the real API.
+    Mocking tools can also simulate network delays, authentication failures, and
+    server errors.
+
+42. What is content negotiation in an API?
+    Content negotiation allows a client and server to agree on a response format.
+    The client uses HTTP headers such as Accept and Accept-Language, while the server
+    selects a supported representation and advertises the result with Content-Type.
+
+    For example, an API might support application/json and application/xml based on
+    the Accept header. If no representation is available, it may return 406 Not
+    Acceptable.
+
+43. What is a retry strategy in API calls?
+    A retry strategy repeats a failed API request to recover from temporary failures.
+    Retries should use limited attempts and exponential backoff, often with jitter,
+    to avoid repeatedly sending traffic at the same time and overwhelming the service.
+
+    Retries are generally safe only for transient failures or idempotent operations.
+    Responses such as 408, 429, and selected 5xx status codes may justify retrying,
+    but 4xx validation and authentication failures usually should not be retried
+    without changing the request or credentials.
+
+44. What is a dead-letter queue in API systems?
+    A dead-letter queue is a separate destination for messages or tasks that cannot
+    be delivered or processed successfully after defined retry attempts. It prevents
+    failed work from blocking the normal queue and gives operators a place to inspect
+    and reprocess it.
+
+    A dead-letter queue should record the original payload, error reason, retry count,
+    timestamps, and correlation identifiers. Dead-letter handling should include
+    monitoring, review, and safeguards to prevent duplicate processing.
+
+45. What is graceful degradation in APIs?
+    Graceful degradation keeps an API or application partially available when a
+    dependency or optional feature fails. Instead of failing the entire response,
+    the system provides cached data, default values, reduced functionality, or an
+    appropriate status indicating limited service.
+
+    The team should define which features are essential, set safe fallbacks, and
+    communicate degraded behavior clearly. Fallbacks must not expose incorrect,
+    stale, or unauthorized data to users.
