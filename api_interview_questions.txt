@@ -426,3 +426,53 @@ know before attending an interview or building API-based applications.
     The team should define which features are essential, set safe fallbacks, and
     communicate degraded behavior clearly. Fallbacks must not expose incorrect,
     stale, or unauthorized data to users.
+
+46. What is a circuit breaker in API systems?
+    A circuit breaker prevents an application from repeatedly calling a dependency
+    that is failing. It has closed, open, and half-open states: requests flow normally
+    while closed, fail fast while open, and test recovery while half-open.
+
+    The circuit breaker tracks failure thresholds and uses a cooldown period before
+    attempting recovery. It should be combined with timeouts, retries, bulkheads,
+    and fallback behavior so failures in one dependency do not cascade across the
+    whole system.
+
+47. What is an idempotency key and why is it used?
+    An idempotency key is a unique client-generated value sent with an API request
+    to identify duplicate attempts. The server stores the result for that key and
+    returns the same outcome instead of repeating an operation such as a payment or
+    order creation.
+
+    Keys are commonly scoped to the client and operation and may expire after a
+    retention period. If a request is retried with the same key but different
+    parameters, the server should reject or flag it to prevent accidental misuse.
+
+48. What is HATEOAS in REST APIs?
+    HATEOAS, or Hypermedia as the Engine of Application State, provides links and
+    available actions in API responses. A client can follow links or determine valid
+    next operations instead of constructing every URL directly.
+
+    It can reduce coupling to a server's URL structure, but it requires clients,
+    documentation, and response models that understand the returned hypermedia.
+    Many REST APIs implement only part of HATEOAS or use resource links without
+    following a hypermedia standard.
+
+49. What is an API gateway and what problems does it solve?
+    An API gateway is a common entry point for API clients and backend services.
+    It can handle routing, authentication, TLS termination, rate limiting, request
+    validation, caching, logging, and protocol translation.
+
+    Centralizing cross-cutting concerns reduces duplication across services, but the
+    gateway can become a performance bottleneck or a single point of failure.
+    Production gateways require high availability, monitoring, capacity planning,
+    and well-defined ownership.
+
+50. What are API health checks and readiness probes?
+    A liveness check indicates whether a process is running, while a readiness check
+    indicates whether it can currently serve traffic. Health endpoints should report
+    quickly and avoid exposing sensitive configuration or detailed internal errors.
+
+    Readiness checks may verify critical dependencies, but they should not mark an
+    instance unavailable for an optional dependency that has a safe fallback.
+    Infrastructure monitoring should combine health signals with logs, metrics,
+    distributed tracing, and alert thresholds.
