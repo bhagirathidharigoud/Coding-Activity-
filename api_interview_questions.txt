@@ -476,3 +476,55 @@ know before attending an interview or building API-based applications.
     instance unavailable for an optional dependency that has a safe fallback.
     Infrastructure monitoring should combine health signals with logs, metrics,
     distributed tracing, and alert thresholds.
+
+51. What is API request signing?
+    API request signing adds a cryptographic signature to a request so the server can
+    verify that the payload is authentic and has not been altered in transit.
+    The client signs a canonical representation of the request, such as the HTTP
+    method, URL, headers, timestamp, and body.
+
+    The server verifies the signature using the corresponding public key or a shared
+    secret and typically validates the timestamp to limit replay attacks. Signing
+    complements TLS and is useful for strong integrity and non-repudiation, but it
+    must be implemented consistently by both sides.
+
+52. What is API deprecation and how should it be managed?
+    API deprecation is the process of announcing that an endpoint, field, feature, or
+    API version will no longer be supported in the future. It is used to remove unsafe
+    or difficult-to-maintain behavior without abruptly disrupting consumers.
+
+    Good deprecation management includes a documented sunset timeline, advance
+    notices, response headers or changelog entries, migration documentation, and
+    monitoring of existing usage. Teams should provide enough support and time for
+    consumers to migrate before retirement.
+
+53. What is content negotiation in APIs?
+    Content negotiation allows a client and server to agree on a response or request
+    representation. A client can use HTTP headers such as Accept and Content-Type to
+    indicate the preferred media type and data format.
+
+    The server compares the requested types with those it supports and returns an
+    appropriate representation or a suitable error, such as 406 Not Acceptable.
+    APIs can use media types or versioned media type names for JSON, XML, or other
+    formats.
+
+54. What is the difference between synchronous and asynchronous APIs?
+    A synchronous API requires the caller to wait for the operation to complete before
+    receiving a final result. It is straightforward for short operations but can block
+    resources and increase latency when downstream work is slow.
+
+    An asynchronous API accepts a request and processes it in the background, often
+    returning a task or job identifier. The client later polls for status or receives
+    an event or webhook. This model is better for long-running tasks and can improve
+    resilience by decoupling producers and consumers.
+
+55. What are API audit logs?
+    API audit logs record security-relevant API activity, such as authentication,
+    authorization decisions, configuration changes, and sensitive operations. They
+    should identify who or what made a request, what resource was accessed, the
+    result, and the relevant timestamp.
+
+    Audit logs should be append-only or protected against modification, retained
+    according to policy, and accessible only to authorized users. They should not
+    contain passwords, access tokens, payment secrets, or unnecessary personal data,
+    and they should be correlated with application and infrastructure logs.
