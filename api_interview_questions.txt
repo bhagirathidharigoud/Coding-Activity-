@@ -528,3 +528,53 @@ know before attending an interview or building API-based applications.
     according to policy, and accessible only to authorized users. They should not
     contain passwords, access tokens, payment secrets, or unnecessary personal data,
     and they should be correlated with application and infrastructure logs.
+
+56. What is an API schema?
+    An API schema is a machine-readable description of an API's structure, including
+    endpoints, operations, parameters, request bodies, responses, authentication
+    methods, and reusable data types. OpenAPI is commonly used for REST APIs, while
+    GraphQL and gRPC have their own schema specifications.
+
+    A schema provides documentation and enables tools to generate clients, validate
+    requests and responses, perform mock testing, and catch contract changes. The
+    schema should stay synchronized with the implementation to avoid drift.
+
+57. What is API mocking and why is it useful?
+    API mocking replaces a real API with a simulated implementation that returns
+    predefined responses. Mock services are useful when a dependency is unavailable,
+    expensive, incomplete, or difficult to test in a controlled way.
+
+    Mocks can support frontend development, integration testing, contract testing,
+    demos, and failure scenarios. They should model realistic status codes, headers,
+    latency, and error payloads, while clear test data keeps the mocked behavior
+    repeatable.
+
+58. What is API contract testing?
+    API contract testing verifies that a consumer and provider agree on the expected
+    API request and response contract. Consumer-driven contract tests usually record
+    the subset of behavior a consumer relies on and run it against the provider.
+
+    Contract tests catch incompatible changes earlier than broad end-to-end suites
+    and can reduce test environment dependencies. They complement, rather than
+    replace, unit tests and end-to-end tests that cover workflows and infrastructure.
+
+59. What is an API sandbox?
+    An API sandbox is a controlled environment that lets developers experiment with an
+    API without affecting production data or real-world resources. It commonly uses
+    test credentials, synthetic records, and isolated rate limits.
+
+    Sandboxes are useful for integration testing and demonstrations, but they should
+    accurately represent production behavior, including authentication, errors,
+    pagination, and rate limiting. Sensitive production secrets and data should never
+    be copied into a sandbox.
+
+60. What is observability for APIs?
+    API observability is the ability to understand system behavior from telemetry:
+    metrics, logs, and distributed traces. Metrics show trends such as latency,
+    throughput, and errors; logs provide event details; traces show requests across
+    services.
+
+    Useful signals include request latency and status-code distributions, dependency
+    failures, saturation, error budgets, and correlation IDs. Dashboards and alerts
+    should be actionable and tied to service-level objectives rather than reporting
+    every minor change.
