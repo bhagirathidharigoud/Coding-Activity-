@@ -578,3 +578,53 @@ know before attending an interview or building API-based applications.
     failures, saturation, error budgets, and correlation IDs. Dashboards and alerts
     should be actionable and tied to service-level objectives rather than reporting
     every minor change.
+
+61. What is an API service-level objective (SLO)?
+    An API SLO is a target for a measurable service quality indicator, such as
+    successful request percentage or latency at a specific percentile. It defines
+    what the API provider considers acceptable performance or reliability.
+
+    An SLO should map to real customer or consumer needs and be paired with
+    measurement data and an error budget. An error budget is the allowed amount of
+    unreliability during a period and helps teams balance feature delivery against
+    operational reliability.
+
+62. What is API throttling?
+    API throttling limits how quickly a client can consume API resources. It protects
+    backend services from excessive load and ensures that available capacity is
+    shared fairly across consumers.
+
+    A server may reject requests after a threshold is reached or delay them before
+    processing. Responses commonly expose remaining quota and retry timing through
+    headers; clients should implement exponential backoff, jitter, and respect
+    Retry-After when handling throttling.
+
+63. What is bulkhead isolation in API systems?
+    Bulkhead isolation separates resources so that failure or overload in one area
+    does not consume capacity needed by another area. The technique is named after
+    partitions in ships that prevent one damaged section from sinking the whole ship.
+
+    API services may use separate thread pools, connection pools, worker queues,
+    timeouts, or infrastructure capacity for independent dependencies. This limits
+    cascading failures and keeps critical operations available during partial
+    degradation.
+
+64. What is API caching?
+    API caching stores a response or computed result so later requests can avoid
+    repeated work or network calls. Caching can occur in a browser, CDN, API gateway,
+    application, or database layer.
+
+    Cache behavior should be defined using headers such as Cache-Control, ETag,
+    and Last-Modified, along with an appropriate expiration and invalidation strategy.
+    Sensitive or personalized responses require private caching or no-cache directives,
+    and caches must handle stale data and cache stampedes safely.
+
+65. What is API traceability?
+    API traceability is the ability to follow a request as it moves through one or
+    more services and identify where behavior, latency, or failures occurred.
+    Distributed tracing commonly creates a trace and span context for each request.
+
+    Correlation IDs and trace IDs should be propagated across service boundaries and
+    included in logs and monitoring records. Teams should protect trace data because
+    it may contain URLs, request metadata, or identifiers that reveal sensitive
+    operational or user information.
